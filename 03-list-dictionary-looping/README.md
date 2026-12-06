@@ -1,0 +1,175 @@
+# Modul 03 — List, Dictionary & Looping
+
+**Fase 1 · Fondasi · Pertemuan 3**
+
+> Dari menyimpan satu data menjadi mengelola banyak data — fondasi menuju FAQ Bot.
+
+---
+
+## Tujuan Pembelajaran
+
+Setelah menyelesaikan modul ini, peserta diharapkan mampu:
+
+1. Menjelaskan mengapa program membutuhkan struktur data.
+2. Membuat, mengakses, dan mengubah `list`.
+3. Memahami `dictionary` sebagai pasangan key-value.
+4. Melakukan perulangan dengan `for` pada list dan dictionary.
+5. Mengembangkan Mini FAQ Bot v1 menjadi v2 dengan dictionary.
+
+---
+
+## Ringkasan Materi
+
+### 1. Masalah Mini FAQ Bot v1
+
+Jika FAQ bertambah menjadi 20, 50, atau 100 pertanyaan, rantai `if-elif` akan sangat panjang dan sulit dikelola. Kita butuh cara menyimpan banyak data dengan rapi.
+
+### 2. List
+
+```python
+buah = ["apel", "mangga", "jeruk"]
+
+print(buah[0])          # apel — index dimulai dari 0
+buah[1] = "pisang"      # mengubah isi
+buah.append("anggur")   # menambah di akhir
+buah.remove("apel")     # menghapus berdasarkan nilai
+print(len(buah))        # jumlah item
+```
+
+### 3. Dictionary
+
+Menyimpan data dalam bentuk **key → value**, seperti kamus.
+
+```python
+mahasiswa = {
+    "nama": "Budi",
+    "umur": 20,
+    "jurusan": "Teknik Informatika"
+}
+
+print(mahasiswa["nama"])      # mengambil value lewat key
+mahasiswa["umur"] = 21        # mengubah
+mahasiswa["angkatan"] = 2025  # menambah key baru
+```
+
+Dictionary sangat cocok untuk FAQ:
+
+```python
+faq = {
+    "dai": "Study club yang mempelajari Artificial Intelligence.",
+    "python": "Bahasa pemrograman yang kita gunakan.",
+    "ai": "Artificial Intelligence."
+}
+
+print(faq["dai"])
+```
+
+### 4. Looping dengan `for`
+
+```python
+for i in range(5):
+    print("Halo")
+
+buah = ["apel", "mangga", "jeruk"]
+for item in buah:          # "untuk setiap item di buah..."
+    print(item)
+
+for key in faq:            # looping dictionary menghasilkan key
+    print(key, "→", faq[key])
+```
+
+### 5. Peta Konsep
+
+| Konsep | Kegunaan |
+|--------|----------|
+| `list` | Menyimpan banyak data berurutan |
+| `dictionary` | Menyimpan data key-value |
+| `for` | Memproses data berulang kali |
+
+### 6. Mini FAQ Bot v2
+
+```python
+faq = {
+    "dai": "DAI adalah study club yang mempelajari Artificial Intelligence.",
+    "ai": "AI adalah Artificial Intelligence.",
+    "python": "Python adalah bahasa pemrograman yang kita gunakan.",
+    "belajar": "Kita belajar Python, chatbot, API, dan penerapan AI."
+}
+
+pertanyaan = input("Tanyakan sesuatu: ").lower()
+
+if "dai" in pertanyaan:
+    print(faq["dai"])
+elif "ai" in pertanyaan:
+    print(faq["ai"])
+elif "python" in pertanyaan:
+    print(faq["python"])
+elif "belajar" in pertanyaan:
+    print(faq["belajar"])
+else:
+    print("Maaf, saya belum memiliki jawaban.")
+```
+
+**Yang berubah:** data FAQ kini terpisah dari logika program.
+**Yang masih kurang:** rantai `if-elif` tetap panjang jika FAQ bertambah. Ini jembatan ke materi berikutnya (fungsi dan pencarian otomatis dengan looping).
+
+---
+
+## File di Folder Ini
+
+| File | Keterangan |
+|------|------------|
+| `DAI_Pertemuan_3_List_Dictionary_Looping.md` | Materi lengkap, latihan, tugas, dan rundown 90 menit |
+| `DAI-Pertemuan-3-List-Dictionary-dan-Looping.pdf` | Modul bacaan |
+| `DAI-Pertemuan-3-Struktur-Data-dan-Perulangan-Python.pdf` | Slide presentasi (versi PDF) |
+
+---
+
+## Praktik & Tugas
+
+**Latihan bertingkat:**
+
+| Level | Tugas |
+|-------|-------|
+| 1 — Wajib | List berisi minimal 5 data, tampilkan seluruh isinya dengan `for` |
+| 2 — Target | Dictionary berisi minimal 5 FAQ, tampilkan semua key-value dengan looping |
+| 3 — Tantangan | Mini FAQ Bot v2: dictionary + `input()` + `.lower()` + `if-elif-else` |
+| 4 — Bonus | **FAQ Explorer:** daftar FAQ bernomor dengan `enumerate()` |
+
+**Tugas utama — Mini FAQ Bot v2**
+
+- [ ] Minimal 5 FAQ disimpan dalam `dictionary`.
+- [ ] Memakai `input()` dan `.lower()`.
+- [ ] Memakai `if-elif-else` untuk memilih jawaban.
+- [ ] Data FAQ terpisah dari logika program.
+- [ ] *Challenge:* menu `1. Lihat daftar FAQ · 2. Tanya sesuatu · 3. Keluar`.
+
+Simpan di `week-03-struktur-data/` pada repository pribadimu beserta `journal.md`.
+
+---
+
+## Checkpoint Pemahaman
+
+1. Apa perbedaan variabel biasa dengan `list`?
+2. Mengapa index list dimulai dari `0`?
+3. Apa fungsi `.append()`?
+4. Apa itu key dan value pada dictionary?
+5. Mengapa dictionary cocok untuk menyimpan FAQ?
+6. Apa yang dihasilkan looping `for` pada dictionary?
+7. Apa yang masih kurang dari Mini FAQ Bot v2 agar praktis digunakan?
+
+---
+
+## Referensi
+
+- [The Python Tutorial — Lists](https://docs.python.org/3/tutorial/introduction.html#lists)
+- [The Python Tutorial — Dictionaries](https://docs.python.org/3/tutorial/datastructures.html#dictionaries)
+- [The Python Tutorial — `for` Statements](https://docs.python.org/3/tutorial/controlflow.html#for-statements)
+
+---
+
+## Navigasi
+
+| ← Sebelumnya | Berikutnya → |
+|:---|:---|
+| [Modul 02 — Pengenalan AI & Python Dasar](../02-pengenalan-ai-python-dasar/README.md) | Modul 04 — menyusul (lihat [peta kurikulum](../README.md#peta-kurikulum-fase-1)) |
